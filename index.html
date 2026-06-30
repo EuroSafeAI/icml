@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>ICML · EuroSafeAI — Internal Service</title>
+    <meta
+      name="description"
+      content="This EuroSafeAI service is internal and only reachable on the organization VPN. Internal users can request access via Slack."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="author" content="EuroSafeAI" />
+    <meta property="og:title" content="ICML · EuroSafeAI — Internal Service" />
+    <meta
+      property="og:description"
+      content="This EuroSafeAI service is internal and only reachable on the organization VPN."
+    />
+    <meta property="og:type" content="website" />
+    <style>
+      /* ── EuroSafeAI brand tokens (mirrored from the main site) ───────── */
+      :root {
+        --background: 220 33% 97%; /* Snow  */
+        --foreground: 216 50% 12%; /* Ink   */
+        --ink-soft: 213 76% 17%; /* #0a1f4d wordmark ink */
+        --card: 0 0% 100%;
+        --primary: 220 100% 30%; /* Core Blue #003399 */
+        --primary-hover: 217 68% 62%; /* Sky Blue */
+        --secondary: 218 77% 86%; /* Ice */
+        --accent: 218 77% 86%;
+        --muted-foreground: 216 25% 46%;
+        --border: 218 77% 86%;
+        --radius: 0.75rem;
+        --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font);
+        background-color: hsl(var(--background));
+        color: hsl(var(--foreground));
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        /* Subtle Ice → Snow wash, echoing the main site's hero gradients */
+        background-image: radial-gradient(
+          1100px 520px at 50% -10%,
+          hsl(var(--secondary) / 0.55),
+          transparent 70%
+        );
+        background-repeat: no-repeat;
+      }
+
+      a {
+        color: hsl(var(--primary));
+        text-decoration: none;
+      }
+      a:hover {
+        color: hsl(var(--primary-hover));
+      }
+
+      /* ── Navbar ─────────────────────────────────────────────────────── */
+      header.nav {
+        width: 100%;
+      }
+      .nav-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+      }
+      .logo-mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+        background: hsl(var(--primary));
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.15rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+      }
+      .wordmark {
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: hsl(var(--ink-soft));
+        font-size: 1.05rem;
+      }
+      .wordmark span {
+        color: hsl(var(--muted-foreground));
+        font-weight: 500;
+      }
+
+      /* ── Main card ──────────────────────────────────────────────────── */
+      main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1.5rem 3.5rem;
+      }
+      .card {
+        background: hsl(var(--card));
+        border: 1px solid hsl(var(--border));
+        border-radius: var(--radius);
+        max-width: 620px;
+        width: 100%;
+        padding: 2.75rem 2.5rem;
+        box-shadow: 0 1px 2px rgba(10, 31, 77, 0.04),
+          0 18px 50px -28px rgba(10, 31, 77, 0.28);
+        animation: fade-up 0.6s ease-out both;
+      }
+      @keyframes fade-up {
+        0% {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card {
+          animation: none;
+        }
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        background: hsl(var(--secondary));
+        color: hsl(var(--primary));
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        padding: 0.3rem 0.7rem;
+        border-radius: 999px;
+        margin-bottom: 1.4rem;
+      }
+      .tag svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      h1 {
+        font-size: clamp(1.6rem, 4vw, 2.1rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin: 0 0 0.9rem;
+        color: hsl(var(--foreground));
+      }
+      .lede {
+        font-size: 1.05rem;
+        line-height: 1.6;
+        color: hsl(var(--muted-foreground));
+        margin: 0 0 1.75rem;
+      }
+      .lede code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        background: hsl(var(--secondary) / 0.5);
+        color: hsl(var(--ink-soft));
+        padding: 0.1rem 0.4rem;
+        border-radius: 5px;
+        font-size: 0.92em;
+      }
+
+      /* ── Access panel ───────────────────────────────────────────────── */
+      .panel {
+        border: 1px solid hsl(var(--border));
+        border-radius: calc(var(--radius) - 0.15rem);
+        background: hsl(var(--background) / 0.6);
+        padding: 1.3rem 1.4rem;
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+      .panel .icon {
+        flex: none;
+        width: 38px;
+        height: 38px;
+        border-radius: 9px;
+        background: hsl(var(--accent));
+        color: hsl(var(--primary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .panel .icon svg {
+        width: 20px;
+        height: 20px;
+      }
+      .panel h2 {
+        font-size: 1rem;
+        margin: 0 0 0.3rem;
+        color: hsl(var(--foreground));
+      }
+      .panel p {
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.55;
+        color: hsl(var(--muted-foreground));
+      }
+      .panel strong {
+        color: hsl(var(--ink-soft));
+      }
+
+      /* ── Footer (mirrors main site) ─────────────────────────────────── */
+      footer {
+        background: #ffffff;
+        border-top: 1px solid rgba(10, 31, 77, 0.08);
+      }
+      .footer-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 1.75rem 1.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        flex-wrap: wrap;
+      }
+      .footer-brand .name {
+        font-weight: 700;
+        color: #0a1f4d;
+        font-size: 1rem;
+        letter-spacing: -0.01em;
+      }
+      .footer-brand .tagline {
+        font-size: 0.85rem;
+        color: rgba(10, 31, 77, 0.55);
+      }
+      .footer-legal {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 1.5rem 1.6rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        color: rgba(10, 31, 77, 0.5);
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <div class="logo-mark" aria-hidden="true">E</div>
+        <div class="wordmark">EuroSafeAI&nbsp;<span>· ICML</span></div>
+      </div>
+    </header>
+
+    <main>
+      <div class="card">
+        <span class="tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          Internal service
+        </span>
+
+        <h1>This service is reachable only on the internal network</h1>
+
+        <p class="lede">
+          <code>icml.safe.eu</code> is an internal EuroSafeAI service. It is
+          available exclusively to internal users connected to the
+          organization VPN, so it can't be opened from the public internet.
+        </p>
+
+        <div class="panel">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          </div>
+          <div>
+            <h2>Need access?</h2>
+            <p>
+              If you're a EuroSafeAI team member, connect to the VPN and reload
+              this page. For access, the VPN, or any questions, reach out to
+              <strong>Angelo Huang</strong> on the internal Slack.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="name" href="https://safe.eu/">EuroSafeAI</a>
+          <span class="tagline">Swiss nonprofit advancing AI safety research.</span>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <span>© 2026 EuroSafeAI · Zurich, Switzerland</span>
+        <span>Registered under Swiss Law · CHE-153.508.763</span>
+      </div>
+    </footer>
+  </body>
+</html>
